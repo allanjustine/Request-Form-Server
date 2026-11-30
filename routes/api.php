@@ -53,6 +53,7 @@ Route::get('/banks', [BankController::class, 'index']);
 // PROTECTED
 // REQUEST FORM
 Route::middleware('auth:sanctum')->group(function () {
+    Route::post('admin/users', [UserController::class, 'storeAdminUser'])->name('admin.users.store');
     Route::post("create-request", [RequestFormController::class, "createRequest"])->name('create.request');
     Route::get("view-user/{id}", [UserController::class, "viewUser"])->name('view.user');
     Route::get('/profile', [ProfileController::class, 'profile']);
