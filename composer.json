@@ -51,7 +51,7 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fdba74\" \"php artisan serve --port=5002\" \"php artisan queue:work --tries=3\" \"php artisan reverb:start\" \"npm run dev\" \"cd ../next-client && pnpm run dev\""
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fdba74\" \"php artisan serve --port=5002\" \"php artisan queue:work --tries=3\" \"php artisan reverb:start\" \"npm run dev\" \"cd ../request-form-next-js && npm run dev\""
         ]
     },
     "extra": {

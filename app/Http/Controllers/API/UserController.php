@@ -4,6 +4,7 @@ namespace App\Http\Controllers\API;
 
 use App\Events\SignatureResetEvent;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreAdminUserRequest;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Validator;
@@ -82,6 +83,47 @@ class UserController extends Controller
                 "errors" => $th->getMessage(),
             ]);
         }
+    }
+
+    public function storeAdminUser(StoreAdminUserRequest $request)
+    {
+        $data = $request->validated();
+
+        $branch = Branch::query()->findOrFail($data['branch_code']);
+
+        $user = User::create([
+            'firstName' => $data['firstName'],
+            'lastName' => $data['lastName'],
+            'contact' => $data['contact'],
+            'branch_code' => (string) $branch->id,
+            'branch' => $branch->branch,
+            'userName' => $data['userName'],
+            'employee_id' => $data['employee_id'],
+            'email' => $data['email'],
+            'password' => $data['password'],
+            'position' => $data['position'],
+            'role' => 'User',
+            'signature' => null,
+            'profile_picture' => null,
+        ]);
+
+        return response()->json([
+            'status' => true,
+            'message' => 'User created successfully',
+            'data' => [
+                'id' => $user->id,
+                'firstName' => $user->firstName,
+                'lastName' => $user->lastName,
+                'userName' => $user->userName,
+                'email' => $user->email,
+                'employee_id' => $user->employee_id,
+                'position' => $user->position,
+                'branch_code' => $user->branch_code,
+                'branch' => $user->branch,
+                'role' => $user->role,
+                'verification_status' => 'Not Verified',
+            ],
+        ], 201);
     }
 
     //LOGIN
